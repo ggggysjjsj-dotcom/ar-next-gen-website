@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR NEXT GEN — สภานักเรียนยุคใหม่ โรงเรียนอรัญประเทศ</title>
+    <meta name="description" content="แพลตฟอร์มสภานักเรียนยุคใหม่ โรงเรียนอรัญประเทศ — โปร่งใส ทันสมัย มีส่วนร่วม">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Firebase SDK (Compat Version) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" data-page="home">
+                <span class="logo-icon">✦</span>
+                <div class="logo-text">
+                    <span class="logo-main">AR NEXT GEN</span>
+                    <span class="logo-sub">Student Council</span>
+                </div>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#" class="nav-link active" data-page="home">HOME</a>
+                <a href="#" class="nav-link" data-page="policies">POLICIES</a>
+                <a href="#" class="nav-link" data-page="members">MEMBERS</a>
+                <a href="#" class="nav-link" data-page="voicehub">MEDIA</a>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-search-btn" id="nav-search-btn" aria-label="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+                <button class="nav-search-btn" id="theme-toggle" aria-label="Toggle Theme">
+                    <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <div id="nav-socials" class="nav-socials" style="display:flex;gap:12px;margin:0 8px;align-items:center"></div>
+                <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-inner">
+            <a href="#" class="mobile-link" data-page="home">HOME</a>
+            <a href="#" class="mobile-link" data-page="policies">POLICIES</a>
+            <a href="#" class="mobile-link" data-page="members">MEMBERS</a>
+            <a href="#" class="mobile-link" data-page="voicehub">VOICE HUB</a>
+        </div>
+    </div>
+
+    <!-- Floating Petal Particles -->
+    <div class="petal-float"></div>
+    <div class="petal-float"></div>
+    <div class="petal-float"></div>
+    <div class="petal-float"></div>
+    <div class="petal-float"></div>
+    <div class="petal-float"></div>
+
+    <!-- 3D Glass Orbs (Background layer) -->
+    <div class="glass-orb orb-1"></div>
+    <div class="glass-orb orb-2"></div>
+    <div class="glass-orb orb-3"></div>
+
+    <!-- Background Flower Decorations (bloom on scroll) -->
+    <img src="images/gliricidia-bg-bgrm.png" class="page-flower-bg flower-bg-right" id="bg-flower-1" alt="">
+    <img src="images/gliricidia-bg-bgrm.png" class="page-flower-bg flower-bg-left" id="bg-flower-2" alt="">
+
+    <!-- Page Container -->
+    <main id="app">
+        <!-- Pages will be rendered here by JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">✦</span>
+                        <div>
+                            <div class="footer-logo-main">AR NEXT GEN</div>
+                            <div class="footer-logo-sub">Student Council — โรงเรียนอรัญประเทศ</div>
+                        </div>
+                    </div>
+                    <p class="footer-desc">แพลตฟอร์มสภานักเรียนยุคใหม่ ที่สร้างขึ้นเพื่อความโปร่งใส การมีส่วนร่วม และการพัฒนาโรงเรียนอย่างยั่งยืน</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="YouTube">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7s-.3-2-1.1-2.9C20.8 3 19.5 3 19 3H5c-.5 0-1.8 0-2.9 1.1C1.3 5 1 7 1 7S.7 9.3.7 12s.3 5 .3 5 .3 2 1.1 2.9C3.2 21 4.5 21 5 21h14c.5 0 1.8 0 2.9-1.1.8-.9 1.1-2.9 1.1-2.9s.3-2.3.3-5-.3-5-.3-5zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="TikTok">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.7 4.59c1.73-1.73 2.65-4.07 2.65-6.56V9.41a8.16 8.16 0 004.74 1.52v-3.4a4.85 4.85 0 01-1.65-.84z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>เมนูหลัก</h4>
+                    <a href="#" data-page="home">หน้าแรก</a>
+                    <a href="#" data-page="policies">นโยบาย</a>
+                    <a href="#" data-page="members">สมาชิก</a>
+                    <a href="#" data-page="updates">อัปเดต</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>การมีส่วนร่วม</h4>
+                    <a href="#" data-page="voicehub">แสดงความคิดเห็น</a>
+                    <a href="#" data-page="voicehub">เสนอนโยบาย</a>
+                    <a href="#" data-page="voicehub">ติดต่อสภา</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>ข้อมูลเพิ่มเติม</h4>
+                    <a href="#">เกี่ยวกับโรงเรียน</a>
+                    <a href="#" data-page="admin">ระบบจัดการ</a>
+                    <a href="#">นโยบายความเป็นส่วนตัว</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2568 AR NEXT GEN — สภานักเรียนโรงเรียนอรัญประเทศ. สงวนลิขสิทธิ์.</p>
+                <p class="footer-powered">Powered by Student Council Digital Platform</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script src="pages.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
